@@ -139,10 +139,15 @@
 
 
 # Checking latitude and longitude coordinates are within expected value range
-.check_point <- function(lat, lon){
-  stopifnot(is.numeric(c(lat, lon)),
-            lat >= -90, lat <= 90, lon >= -180, lon <= 180)
-  list(lat, lon)
+.check_point <- function(lat_lon){
+  if(!is.numeric(lat_lon) || length(lat_lon) != 2 ||
+     !setequal(names(lat_lon), c("lat", "lon"))){
+    stop("lat_lon must be a named numeric vector of length two with names:
+         'lat' and 'lon'.", call. = FALSE)
+  }
+  stopifnot(lat_lon[["lat"]] >= -90, lat_lon[["lat"]] <= 90,
+            lat_lon[["lon"]] >= -180, lat_lon[["lon"]] <= 180)
+  list(lat_lon[["lat"]], lat_lon[["lon"]])
 }
 
 
